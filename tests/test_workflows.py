@@ -1,6 +1,7 @@
 """The workflows, read as YAML: pull requests check offline with no credential, and only
 main deploys, as the deployer, never running a job."""
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -70,7 +71,10 @@ def test_the_cli_is_pinned_to_a_release_everywhere() -> None:
         for step in job.get("steps", [])
         if step.get("uses", "").startswith("databricks/setup-cli@")
     ]
-    assert uses and set(uses) == {"databricks/setup-cli@v1.26.0"}
+    # One exact release everywhere, never a floating ref like @main or @v1.
+    # The version itself is Dependabot's to bump, so it is not named here.
+    assert len(uses) == 2 and len(set(uses)) == 1
+    assert re.fullmatch(r"databricks/setup-cli@v\d+\.\d+\.\d+", uses[0])
 
 
 def test_pull_request_checks_hold_no_credential() -> None:
