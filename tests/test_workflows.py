@@ -18,6 +18,7 @@ def _load(name: str) -> dict[str, Any]:
 
 DEPLOY = _load("deploy.yml")
 CI = _load("ci.yml")
+PR_TITLE = _load("pr-title.yml")
 (DEPLOY_JOB,) = DEPLOY["jobs"].values()
 
 
@@ -84,6 +85,15 @@ def test_pull_request_checks_hold_no_credential() -> None:
         assert job["permissions"] == {"contents": "read"}
         text = yaml.safe_dump(job)
         assert "vars." not in text and "secrets." not in text
+
+
+def test_only_the_title_check_runs_when_a_pr_is_edited() -> None:
+    # An edit cannot change the code, and its run would cancel the push's run.
+    assert CI["on"] == {"pull_request": {"types": ["opened", "synchronize", "reopened"]}}
+    assert "pr-title" not in CI["jobs"]
+    pushes_and_edits = ["opened", "synchronize", "reopened", "edited"]
+    assert PR_TITLE["on"] == {"pull_request": {"types": pushes_and_edits}}
+    assert [job["name"] for job in PR_TITLE["jobs"].values()] == ["PR title"]
 
 
 def test_ci_runs_the_spark_tests_for_real() -> None:

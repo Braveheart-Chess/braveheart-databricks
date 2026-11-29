@@ -2,9 +2,13 @@ name: CI
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+    types: [opened, synchronize, reopened]
 
-# One run per PR; a new push cancels the previous run.
+# One run per PR; a new push cancels the previous run. This workflow never
+# runs on `edited`: a title or body edit cannot change what these jobs check,
+# and an edit's run would cancel the push's run, leaving cancelled checks on
+# the PR. Dependabot edits its PR body right after opening it. The title
+# check, the only one an edit can change, lives in pr-title.yml.
 concurrency:
   group: ci-${{ github.event.pull_request.number }}
   cancel-in-progress: true
@@ -42,26 +46,6 @@ jobs:
           --verbose
       - name: Unit test the commitlint rules and the scopes, and check the fixtures
         run: npm run test:commitlint
-
-  pr-title:
-    name: PR title
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      # Squash merges use the PR title as the commit message, so it goes
-      # through the same commitlint config as a commit: type, scope, case and
-      # length. Dependabot's `chore(deps): ...` titles pass as they are.
-      - name: Lint the title as a commit header
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "$PR_TITLE" | npx commitlint --verbose
 
   python:
     name: Python lint and tests
