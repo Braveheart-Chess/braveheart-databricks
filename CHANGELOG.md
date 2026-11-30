@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.3](https://github.com/Braveheart-Chess/braveheart-databricks/compare/v0.4.2...v0.4.3) (2026-11-30)
+
+
+### Documentation
+
+* **repo:** name JWall Engineering LLC as the copyright holder ([#27](https://github.com/Braveheart-Chess/braveheart-databricks/issues/27)) ([d3d6965](https://github.com/Braveheart-Chess/braveheart-databricks/commit/d3d69657a84c92c62ee4181f6f8258a6747f83fd))
+
 ## [0.4.2](https://github.com/Braveheart-Chess/braveheart-databricks/compare/v0.4.1...v0.4.2) (2026-11-29)
 
 
