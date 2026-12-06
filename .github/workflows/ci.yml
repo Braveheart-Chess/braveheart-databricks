@@ -63,7 +63,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: astral-sh/setup-uv@v10.4.0 # no v10 major tag exists
+      - uses: astral-sh/setup-uv@v10.4.2 # no v10 major tag exists
         with:
           # Serverless environment 6, where the notebook runs.
           python-version: "3.12"
@@ -89,7 +89,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: databricks/setup-cli@v1.28.0
-      - uses: astral-sh/setup-uv@v10.4.0 # no v10 major tag exists
+      - uses: astral-sh/setup-uv@v10.4.2 # no v10 major tag exists
       # Offline: `bundle validate` needs a workspace login, which pull requests never hold.
       - name: Check the bundle against the CLI's schema
         run: |
